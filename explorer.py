@@ -17,3 +17,19 @@ CURRENT_WALLET = None
 def sat_to_btc(sats):
     """Convert satoshis to Bitcoin."""
     return sats / 100_000_000
+
+def call_rpc(method, params=[], use_wallet=True, quiet=False):
+    """Helper function to send JSON-RPC commands."""
+    url = RPC_BASE_URL
+    if use_wallet and CURRENT_WALLET:
+        url = f"{RPC_BASE_URL}/wallet/{CURRENT_WALLET}"
+    payload = {"jsonrpc": "2.0", "id": "explorer", "method": method, "params": params}
+    try:
+        response = requests.post(url, auth=(RPC_USER, RPC_PASS), data=json.dumps(payload), headers={"content-type": "application/json"}, timeout=10)
+        response.raise_for_status()
+        result = response.json()
+        if result.get("error"):
+            return None
+        return result.get("result")
+    except Exception:
+        return None
