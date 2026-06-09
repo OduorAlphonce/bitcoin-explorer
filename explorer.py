@@ -33,3 +33,9 @@ def call_rpc(method, params=[], use_wallet=True, quiet=False):
         return result.get("result")
     except Exception:
         return None
+
+def select_wallet():
+    global CURRENT_WALLET
+    wallets = call_rpc("listwallets", [], use_wallet=False)
+    if not wallets: return
+    CURRENT_WALLET = wallets[0]
