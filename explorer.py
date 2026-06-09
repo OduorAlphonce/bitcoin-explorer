@@ -47,3 +47,6 @@ def show_blockchain_info():
 def check_wallet_balance():
     balance = call_rpc("getbalance")
     if balance is not None: print(balance)
+
+def list_recent_transactions():
+    txs = call_rpc("listtransactions", ["*", 10])
