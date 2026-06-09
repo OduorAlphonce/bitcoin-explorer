@@ -43,3 +43,7 @@ def select_wallet():
 def show_blockchain_info():
     info = call_rpc("getblockchaininfo", use_wallet=False)
     if info: print(info)
+
+def check_wallet_balance():
+    balance = call_rpc("getbalance")
+    if balance is not None: print(balance)
