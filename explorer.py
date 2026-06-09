@@ -39,3 +39,7 @@ def select_wallet():
     wallets = call_rpc("listwallets", [], use_wallet=False)
     if not wallets: return
     CURRENT_WALLET = wallets[0]
+
+def show_blockchain_info():
+    info = call_rpc("getblockchaininfo", use_wallet=False)
+    if info: print(info)
